@@ -1,0 +1,9 @@
+{% for group in groups %}
+    <a href="{% url 'group_chat_with' group.id %}" 
+    class="group {% if group_id == group.id %}active{% endif %} text-decoration-none text-dark">
+        <div>
+            <b>{{ group.name }}</b><br>
+        </div>
+    </a>
+{% endfor %}
+

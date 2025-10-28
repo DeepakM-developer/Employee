@@ -1,0 +1,15 @@
+{% for emp in employees %}
+    <a href="{% url 'chat_with_employee' emp.id %}" 
+    class="employee {% if employee_id == emp.id %}active{% endif %} text-decoration-none text-dark">
+        <img src="{{ emp.profile_photo.url }}" alt="profile">
+        <div>
+            <b>{{ emp.name }}</b><br>
+            {% if emp.user.is_superuser %}
+                <small>Admin</small>
+            {% else %}
+                <small>{{ emp.role|default:"Employee" }}</small>
+            {% endif %}
+        </div>
+    </a>
+{% endfor %}
+

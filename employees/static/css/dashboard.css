@@ -1,0 +1,110 @@
+#filterBtn:hover {
+    background-color: #006ee4 !important;
+}
+
+#filterBox {
+    transition: all 1s;
+    width: 300%;
+}
+
+#addIntern:hover, #addTrainee:hover, #addEmployee:hover {
+    background-color: rgba(128, 128, 128, 0.574);
+}
+
+.employee_type_list ul button.active {
+    background-color: #007bff;
+    color: white;
+}
+
+.employee-list-name {
+    color: black;
+}
+
+body.dark-mode .employee-list-name {
+    color: white;   
+}
+
+.small {
+    color: gray !important;
+}
+
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    min-width: 300px;
+}
+
+.fc-daygrid-more-link {
+    color: black;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fc-daygrid-more-link:hover {
+    color: #dc3545;
+    text-decoration: underline;
+}
+
+.addIntern, .addTrainee, .addEmployee {
+    color: black !important;
+}
+
+.addIntern:hover, .addTrainee:hover, .addEmployee:hover {
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+
+body.dark-mode .addIntern, body.dark-mode .addTrainee, body.dark-mode .addEmployee {
+    color: white !important;
+}
+
+body.dark-mode #calendar {
+    background-color: white !important;
+}
+
+body.dark-mode .fc {
+    background-color: white !important;
+    color: black !important;
+}
+
+body.dark-mode .fc-header-toolbar {
+    color: black !important;
+}
+
+body.dark-mode .fc-toolbar-title {
+    color: black !important;
+}
+
+body.dark-mode .fc-daygrid-day {
+    background-color: white !important;
+    color: black !important;
+    border-color: #dee2e6 !important;
+}
+
+body.dark-mode .fc-daygrid-day-number {
+    color: black !important;
+}
+
+body.dark-mode .fc-day-today {
+    background-color: #e3f2fd !important;
+}
+
+/* More link */
+body.dark-mode .fc-daygrid-more-link {
+    color: black !important;
+}
+
+body.dark-mode .fc-theme-standard td,
+body.dark-mode .fc-theme-standard th {
+    border-color: #dee2e6 !important;
+}
+
+body.dark-mode .fc-day-other {
+    background-color: #f8f9fa !important;
+}
+
+body.dark-mode .fc-day-other .fc-daygrid-day-number {
+    color: #6c757d !important;
+}

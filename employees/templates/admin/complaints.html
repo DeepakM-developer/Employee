@@ -1,0 +1,70 @@
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fa-solid fa-exclamation-circle"></i> Complaint Requests</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Description</th>
+                                <th>Attachment</th>
+                                <th>Status</th>                     
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in complaints %}
+                            <tr>
+                                <td>{% if complaint.anonymous %}Anonymous{% else %}{{ complaint.employee.username }}{% endif %}</td>
+                                <td>{{ complaint.get_category_display }}</td>
+                                <td>
+                                    <span class="badge bg-{% if complaint.priority == 'Low' %}success{% elif complaint.priority == 'Medium' %}info{% elif complaint.priority == 'High' %}warning{% else %}danger{% endif %}">
+                                        {{ complaint.get_priority_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {{ complaint.description|default:"No description provided."|truncatechars:50 }}
+                                </td>
+                                <td>
+                                    {% if complaint.file %}
+                                        <a href="{{ complaint.file.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                            <i class="fa-solid fa-file-download"></i> Download
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">No attachment</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-{% if complaint.status == 'Pending' %}warning{% elif complaint.status == 'In Progress' %}info{% else %}success{% endif %}">
+                                        {{ complaint.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ complaint.created_at|date:"d M Y, H:i" }}</td>
+                                <td>
+                                    <form method="post" action="{% url 'update_complaint_status' complaint.id %}">
+                                        {% csrf_token %}
+                                        <select class="form-select mb-2" name="status" required>
+                                            <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                            <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                            <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                                            <i class="fa-solid fa-check"></i> Update
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if not complaints %}
+                    <p class="text-muted text-center">No complaints submitted yet.</p>
+                {% endif %}
+            </div>
+        </div>

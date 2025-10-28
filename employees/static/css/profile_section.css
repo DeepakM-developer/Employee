@@ -1,0 +1,446 @@
+:root {
+    --primary-color: #ff6a00;
+    --secondary-color: #008a00;
+    --color: #37b6ff;
+}
+
+.profile-section, 
+.leave-application-card, 
+.attendance-card, 
+.past-attendance-card,
+.leave-records-card,
+.complaint-card,
+.complaint-status-card,
+.payslip-card,
+#helpModal {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.profile-section .card-header, 
+.leave-application-card .card-header, 
+.attendance-card .card-header, 
+.past-attendance-card .card-header,
+.leave-records-card .card-header,
+.complaint-card .card-header,
+.complaint-status-card .card-header,
+.payslip-card .card-header,
+#helpModal .modal-header {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #00b300 100%);
+    color: white;
+    padding: 1.2rem;
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-section .card-header::before, 
+.leave-application-card .card-header::before,
+.attendance-card .card-header::before,
+.past-attendance-card .card-header::before,
+.leave-records-card .card-header::before,
+.complaint-card .card-header::before,
+.complaint-status-card .card-header::before,
+.payslip-card .card-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    animation: headerFloat 6s ease-in-out infinite;
+}
+
+.profile-section .card-header::after, 
+.leave-application-card .card-header::after,
+.attendance-card .card-header::after,
+.past-attendance-card .card-header::after,
+.leave-records-card .card-header::after,
+.complaint-card .card-header::after,
+.complaint-status-card .card-header::after,
+.payslip-card .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(0, 138, 0, 0.2) 0%, transparent 60%);
+    animation: headerFloat 8s ease-in-out infinite reverse;
+}
+
+@keyframes headerFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, 20px); }
+}
+
+.profile-section .card-header h4, 
+.leave-application-card .card-header h4,
+.attendance-card .card-header h4,
+.past-attendance-card .card-header h4,
+.leave-records-card .card-header h4,
+.complaint-card .card-header h4,
+.complaint-status-card .card-header h4,
+.payslip-card .card-header h4 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.75rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.profile-section .card-header i,
+.leave-application-card  .card-header i,
+.attendance-card .card-header i,
+.past-attendance-card .card-header i,
+.leave-records-card .card-header i,
+.complaint-card .card-header i,
+.complaint-status-card .card-header i,
+.payslip-card .card-header i {
+    color: rgba(255, 255, 255, 0.95);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.profile-section .card-body, 
+.leave-application-card .card-body,
+.attendance-card .card-body,
+.past-attendance-card .card-body,
+.leave-records-card .card-body,
+.complaint-card .card-body,
+.complaint-status-card .card-body,
+.payslip-card .card-body {
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #e8f7ff 0%, #f0fff4 50%, #e8f7ff 100%);
+    position: relative;
+}
+
+.profile-section .card-body::before, 
+.leave-application-card .card-body::before,
+.attendance-card .card-body::before,
+.past-attendance-card .card-body::before,
+.leave-records-card .card-body::before,
+.complaint-card .card-body::before,
+.complaint-status-card .card-body::before,
+.payslip-card .card-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color) 0%, var(--secondary-color) 50%, var(--color) 100%);
+}
+
+.profile-section .card, 
+.leave-application-card .card,
+.attendance-card .card,
+.past-attendance-card .card,
+.leave-records-card .card,
+.complaint-card .card,
+.complaint-status-card .card,
+.payslip-card .card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    background: white;
+    position: relative;
+    height: 100%;
+}
+
+.profile-section .card:hover, 
+.leave-application-card .card:hover,
+.attendance-card .card:hover,
+.past-attendance-card .card:hover,
+.leave-records-card .card:hover,
+.complaint-card .card:hover,
+.complaint-status-card .card:hover,
+.payslip-card .card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 0 20px #008a0055;
+}
+
+.profile-section .row .card::before, 
+.leave-application-card .row .card::before,
+.attendance-card .row .card::before,
+.past-attendance-card .row .card::before,
+.leave-records-card .row .card::before,
+.complaint-card .row .card::before,
+.complaint-status-card .row .card::before,
+.payslip-card .row .card::before {
+    background: linear-gradient(180deg, var(--color), #2a9fd8);
+}
+
+.profile-section .card h5, 
+.leave-application-card .card h5,
+.attendance-card .card h5,
+.past-attendance-card .card h5,
+.leave-records-card .card h5,
+.complaint-card .card h5,
+.complaint-status-card .card h5,
+.payslip-card .card h5 {
+    color: var(--color);
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e8f4f8;
+    position: relative;
+}
+
+.profile-section .card h5::after, 
+.leave-application-card .card h5::after,
+.attendance-card .card h5::after,
+.past-attendance-card .card h5::after,
+.leave-records-card .card h5::after,
+.complaint-card .card h5::after,
+.complaint-status-card .card h5::after,
+.payslip-card .card h5::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color));
+    border-radius: 2px;
+}
+
+.profile-section .card h5 i, 
+.leave-application-card .card h5 i,
+.attendance-card .card h5 i,
+.past-attendance-card .card h5 i,
+.leave-records-card .card h5 i,
+.complaint-card .card h5 i,
+.complaint-status-card .card h5 i,
+.payslip-card .card h5 i {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--color), #2a9fd8);
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(55, 182, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.profile-section .card:hover h5 i,
+.leave-application-card .card:hover h5 i,
+.attendance-card .card:hover h5 i,
+.past-attendance-card .card:hover h5 i,
+.leave-records-card .card:hover h5 i,
+.complaint-card .card:hover h5 i,
+.complaint-status-card .card:hover h5 i,
+.payslip-card .card:hover h5 i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.profile-section .row .card h5 i,
+.leave-application-card .row .card h5 i,
+.attendance-card .row .card h5 i,
+.past-attendance-card .row .card h5 i,
+.leave-records-card .row .card h5 i,
+.complaint-card .row .card h5 i,
+.complaint-status-card .row .card h5 i,
+.payslip-card .row .card h5 i {
+    background: linear-gradient(135deg, var(--color), #2a9fd8);
+}
+
+.profile-section .card p,
+.leave-application-card .card p,
+.attendance-card .card p,
+.past-attendance-card .card p,
+.leave-records-card .card p,
+.complaint-card .card p,
+.complaint-status-card .card p,
+.payslip-card .card p {
+    margin-bottom: 1rem;
+    color: #4a5568;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 16px;
+}
+
+.profile-section .card p::before,
+.leave-application-card .card p::before,
+.attendance-card .card p::before,
+.past-attendance-card .card p::before,
+.leave-records-card .card p::before,
+.complaint-card .card p::before,
+.complaint-status-card .card p::before,
+.payslip-card .card p::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--color);
+    border-radius: 2px;
+    transition: height 0.3s ease;
+}
+
+.profile-section .card p:hover {
+    background: linear-gradient(90deg, rgba(55, 182, 255, 0.08), transparent);
+    padding-left: 20px;
+    color: #2d3748;
+}
+
+.profile-section .card p:hover::before {
+    height: 70%;
+}
+
+.profile-section .card strong {
+    color: var(--secondary-color);
+    font-weight: 600;
+    display: inline-block;
+    min-width: 180px;
+    position: relative;
+}
+
+.profile-section .row .card strong {
+    color: var(--color);
+}
+
+/* Animation delays for cards */
+.animate-delay-1 {
+    animation-delay: 0.1s;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.2s;
+}
+
+.animate-delay-3 {
+    animation-delay: 0.3s;
+}
+
+.animate-delay-4 {
+    animation-delay: 0.4s;
+}
+
+.btn-update, 
+.leave-btn-submit, 
+.complaint-btn-submit,
+.help-modal-btn {
+    background-color: var(--color);
+    transition: all .3s ease;
+}
+
+.btn-update:hover, 
+.leave-btn-submit:hover, 
+.complaint-btn-submit:hover,
+.help-modal-btn:hover {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color) !important;
+}
+
+.btn-update:active, 
+.leave-btn-submit:active, 
+.complaint-btn-submit:active,
+.help-modal-btn:active {
+    background-color: var(--primary-color);
+    transform: scale(0.98);
+}
+
+.btn-update:focus, 
+.leave-btn-submit:focus, 
+.complaint-btn-submit:focus,
+.help-modal-btn:focus {
+    color: var(--primary-color) !important;
+    outline: none;
+}
+
+@media (max-width: 768px) {
+    .profile-section .card-body {
+        padding: 1.5rem;
+    }
+    
+    .profile-section .card {
+        margin-bottom: 1rem;
+    }
+    
+    .profile-section .card h5 {
+        font-size: 1.1rem;
+    }
+    
+    .profile-section .card h5 i {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+    
+    .profile-section .card p {
+        font-size: 0.9rem;
+    }
+    
+    .profile-section .card strong {
+        min-width: 150px;
+    }
+}
+
+/* Dark mode styles */
+body.dark-mode .profile-section .card-body,
+body.dark-mode .leave-application-card .card-body,
+body.dark-mode .attendance-card .card-body,
+body.dark-mode .past-attendance-card .card-body,
+body.dark-mode .leave-records-card .card-body,
+body.dark-mode .complaint-card .card-body,
+body.dark-mode .complaint-status-card .card-body,
+body.dark-mode .payslip-card .card-body,
+body.dark-mode #helpModal .modal-body {
+    background: linear-gradient(135deg, #1a2332 0%, #1e2a38 50%, #1a2332 100%);
+    color: #fff;
+}
+
+body.dark-mode .profile-section .card {
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+body.dark-mode .profile-section .card p {
+    color: #cbd5e0;
+}
+
+body.dark-mode .profile-section .card p:hover {
+    background: linear-gradient(90deg, rgba(55, 182, 255, 0.15), transparent);
+    color: #e2e8f0;
+}
+
+body.dark-mode .profile-section .card h5 {
+    color: var(--color);
+    border-bottom-color: rgba(55, 182, 255, 0.2);
+}
+
+body.dark-mode .profile-section .card strong {
+    color: var(--color);
+}
+
+.post-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}

@@ -1,0 +1,15 @@
+{% load static %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+<div class="join-parent position-absolute top-50 start-50 translate-middle text-center w-100 h-100 d-flex align-items-center justify-content-center z-1 bg-dark">
+    <div class="join_meeting bg-light rounded-4 text-dark">
+        <a href="{% url 'profile' request.user.uuid %}"><button class="btn btn-close close1 float-end p-3"></button></a>
+        <form method="POST" class="form fs-3 fw-bold p-5">
+            {% csrf_token %}
+            <label for="room_id" class="form-label">Join Meeting</label>
+            <input type="text" name="room_id" class="form-control w-100">
+            <button class="btn btn-primary mt-3 w-100">Join</button>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'script/chat.js' %}"></script>

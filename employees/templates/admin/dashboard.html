@@ -1,0 +1,1302 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- External CSS -->
+     <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+     <link rel="stylesheet" href="{% static 'css/employee_list.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    {% block css %}{% endblock css %}
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            background-image: url('{% static "images/dashboardbg3.jpg" %}');
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-attachment: fixed;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 10px;
+            width: 100%;
+            
+        }
+        .navbar:hover{
+            top: 0; 
+        }
+        .navbar-brand img {
+            width: 185px;
+            height: 40px;
+        }
+        .nav-link{
+            font-weight: 700;
+           
+        }
+        .nav-link.active {
+            font-weight: bold;
+            color: #1a6fb3 !important;
+            border-bottom: 2px solid #1a6fb3;
+            margin-right: 10px;
+        }
+
+        .navbar-toggler {
+            border: none;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+            border: 2px solid #1a6fb3;
+        }
+
+        .search-result-item {
+            padding: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-result-item:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Table Styling */
+        .table-container {
+            margin-top: 20px;
+        }
+        
+        h2 {
+            color: #ffffff;
+            font-weight: bold;
+        }
+        
+        .table {
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table th, .table td {
+            text-align: center;
+            vertical-align: middle;
+            padding: 16px;
+        }
+        
+        .table th {
+            background-color: #007bff;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .table td {
+            font-size: 15px;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .table img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ddd;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+        
+        .btn-danger {
+            background-color: #ff4d4d;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            background-color: #ff1a1a;
+        }
+        
+        .badge {
+            padding: 6px 12px;
+            font-size: 14px;
+            border-radius: 12px;
+        }
+        
+        a.employee-name {
+            color: #007bff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        a.employee-name:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        arch-box {
+            width: 300px;
+        }
+        .form-control{
+            border: solid 1px #1e1e1e;
+        }
+        .form-select{
+            border: solid 1px #1e1e1e;
+        }
+        #searchInput {
+            border-radius: 20px;
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: border-color 0.3s ease;
+        }
+    
+        #searchInput:focus {
+            border-color: #0d6efd;
+            outline: none;
+        }
+        
+        .modal-content {
+            border-radius: 12px;
+        }
+        
+        .modal-header {
+            background-color: #007bff;
+            color: #fff;
+        }
+        
+        #employee-profile-pic-unique {
+            border: 3px solid #007bff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .navbar-toggler{
+            border: 2px solid gray;
+        }
+
+
+        /* Invisible trigger zone for hover */
+
+
+.navbar-brand img {
+    height: 40px;
+}
+
+.nav-link {
+    
+    transition: color 0.2s;
+}
+
+.calendar-container {
+    background-color: #f8f9fa; /* Light grey background */
+    border: 1px solid #dee2e6; /* Light border */
+    border-radius: 12px; /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    transition: all 0.3s ease; /* Smooth transition */
+    height: 100%; /* Full height */
+    padding: 10px;
+}
+
+/* Calendar Header Styling */
+.fc-toolbar-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #343a40; /* Dark grey color */
+}
+
+/* Navigation Buttons */
+.fc-button {
+    background-color: #007bff !important;
+    border: none !important;
+    color: #fff !important;
+    transition: background-color 0.2s ease;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+}
+
+.fc-button:hover {
+    background-color: #0056b3 !important;
+}
+
+/* Day Cells Styling */
+.fc-daygrid-day {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    transition: background-color 0.2s ease;
+    border-radius: 5px;
+}
+
+.fc-daygrid-day:hover {
+    background-color: #e9ecef;
+}
+
+/* Today Highlight */
+.fc-day-today {
+    background-color: #e3f2fd !important;
+    border: 2px solid #007bff !important;
+}
+
+/* Event Styling */
+.fc-event {
+    
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 5px !important;
+    padding: 4px !important;
+    font-size: 14px !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    overflow: auto;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .fc-toolbar-title {
+        font-size: 1.2rem;
+    }
+
+    .fc-button {
+        padding: 4px 8px !important;
+        font-size: 12px !important;
+    }
+}
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+    background-image: none;
+
+}
+
+.dark-mode .navbar {
+    background-color: #1e1e1e !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.dark-mode .nav-link {
+    color: #e0e0e0 !important;
+}
+.dark-mode .navbar-toggler .navbar-toggler-icon{
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.dark-mode .nav-link.active {
+    color: #4a9eff !important;
+    border-bottom-color: #4a9eff;
+}
+
+.dark-mode .table-container {
+    background-color: #1e1e1e;
+}
+
+.dark-mode .table {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+}
+
+.dark-mode .table th {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.dark-mode .table td {
+    color: #6c6b6b;
+}
+
+.dark-mode .table-hover tbody tr:hover {
+    background-color: #333333 !important;
+}
+
+.dark-mode .calendar-container {
+    background-color: #2d2d2d;
+    border-color: #333;
+}
+
+.dark-mode .fc-toolbar-title {
+    color: #e0e0e0;
+}
+
+.dark-mode .fc-daygrid-day {
+    background-color: #2d2d2d;
+    border-color: #333;
+}
+
+.dark-mode .fc-daygrid-day:hover {
+    background-color: #333;
+}
+
+.dark-mode .modal-content {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+}
+
+.dark-mode .modal-header {
+    background-color: #0d6efd;
+}
+
+.dark-mode .form-control {
+    background-color: #333;
+    border-color: #444;
+    color: #e0e0e0;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #333;
+    color: #e0e0e0;
+}
+
+.dark-mode .search-result-item:hover {
+    background-color: #333;
+}
+
+/* Switch icon based on mode */
+body.dark-mode #darkModeToggle i {
+    transform: rotate(180deg);
+}
+
+
+
+@media (max-width: 768px) {
+    .calendar-section {
+        padding: 10px;
+    }
+
+    .fc-toolbar-title {
+        font-size: 1rem;
+        order: 1;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .fc-header-toolbar {
+        justify-content: center;
+    }
+
+    .fc-button-group {
+        order: 2;
+        margin-bottom: 10px;
+    }
+
+    .fc-today-button {
+        order: 3;
+    }
+
+    .fc-col-header-cell {
+        font-size: 0.7rem;
+        padding: 2px;
+    }
+
+    .fc-daygrid-day-number {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-container {
+        padding: 5px;
+    }
+
+    .fc-button {
+        padding: 3px 6px;
+        font-size: 0.7rem;
+    }
+
+    .fc-toolbar-title {
+        font-size: 0.9rem;
+    }
+
+    .fc-dayGridMonth-view .fc-day-top {
+        padding: 1px 2px;
+    }
+
+    .fc-event {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .fc-header-toolbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .fc-toolbar-title {
+        order: 0;
+        margin-bottom: 5px;
+    }
+
+    .fc-button-group {
+        margin-bottom: 5px;
+    }
+
+    .fc-prev-button, 
+    .fc-next-button {
+        min-width: 25px;
+    }
+}
+
+#admin-attendance-list{
+    padding: 110px;
+}
+.employee-photo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+
+    background-color: #f0f0f0; /* Optional: shows behind transparent areas */
+}
+
+.fc-daygrid-day-number {
+    text-decoration: none !important;
+}
+
+/* Remove underline from event links if needed */
+.fc-event {
+    text-decoration: none !important;
+}
+
+/* Remove underline from header buttons if needed */
+.fc-header-toolbar button {
+    text-decoration: none !important;
+}
+/* Remove underline from day numbers */
+.fc-daygrid-day-number,
+.fc-daygrid-day-top a {  /* Targets the clickable day number */
+    text-decoration: none !important;
+}
+
+/* Remove underline from weekday names (in header) */
+.fc-col-header-cell .fc-scrollgrid-sync-inner a {
+    text-decoration: none !important;
+}
+
+/* Remove underline on hover */
+.fc-daygrid-day-number:hover,
+.fc-col-header-cell .fc-scrollgrid-sync-inner a:hover {
+    text-decoration: none !important;
+}
+.document-container {
+    transition: all 0.3s ease;
+}
+
+.document-container:hover {
+    transform: translateY(-2px);
+}
+
+.document-download-btn {
+    min-width: 220px;
+    text-align: left;
+}
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="{% static 'images/companylogo.png' %}" alt="Company Logo" class="img-fluid">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a id="employees-link" class="nav-link active" href="#employee-table">Employees</a>
+                </li>
+                <li class="nav-item">
+                    <a id="leave-requests-link" class="nav-link" href="#leave-list">
+                        Leave Request
+                        <span id="leave-request-badge" class="badge bg-danger {% if leave_requests.count == 0 %}d-none{% endif %}">
+                            {{ leave_requests.count }}
+                        </span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a id="complaints-link" class="nav-link" href="#complaints-list">
+                        Complaints 
+                        <span id="complaint-badge" class="badge bg-danger" style="display: none;">{{ complaints.count }}</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a id="calendar-link" class="nav-link" href="#calendar-content">Calendar</a>
+                </li>
+                <li class="nav-item">
+                    <a id="admin-attendance-link" class="nav-link" href="#admin-attendance-list">Admin Attendance</a>
+                </li>
+                <li class="nav-item">
+                    <a id="create-group-link" class="nav-link" href="#create-group">Create Group</a>
+                </li>
+                <li class="nav-item">
+                    <a id="create-project-link" class="nav-link" href="#create-project-for-testing">Create Project</a>
+                </li>
+                
+            </ul>
+            
+            <div class="d-flex flex-column flex-md-row align-items-center">
+                <button id="darkModeToggle" class="btn btn-sm btn-outline-secondary me-2 mb-2 mb-md-0">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+                <a href="{% url 'admin_logout' %}" class="btn btn-danger btn-sm">
+                    <i class="fa-solid fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-fluid">
+    <!-- Employees Table -->
+    <div class="container table-container" id="employee-table">
+        <h2 class="my-4 employee-list-name">Employee List</h2>
+        <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+            <!-- Add Employee -->
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeTypeModal">
+                <i class="fas fa-plus"></i> Add Employee
+            </button>
+             <!-- Employee Filter -->
+            <div class="filter position-relative">
+                <!-- Employee Filter Open Button -->
+                <button id="filterBtn" class="btn bg-primary me-3 text-light">
+                    <i class="bi bi-funnel me-1"></i> Filter
+                </button>
+
+                <!-- Employee Filter Box -->
+                <div id="filterBox" class="mt-3 float-end bg-light p-3 rounded-4 position-absolute top-100 end-0 d-none">
+                    <form id="filterForm" class="form row g-2">
+
+                        <div class="filter_by_name">
+                            <input type="text" name="filtername" class="form-control bg-light text-dark" placeholder="Search by Name">
+                        </div>
+                        <div class="filter_by_role">
+                            <select name="filterrole" class="form-select">
+                                <option value="" selected>All Grade</option>
+                                <option value="Grade I">Grade I</option>
+                                <option value="Grade II">Grade II</option>
+                                <option value="Grade III">Grade III</option>
+                                <option value="Grade IV">Grade IV</option>
+                            </select>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary">Apply</button>
+                            <button type="button" class="btn btn-secondary close-btn">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee List -->
+        <div class="table-responsive">
+            {% include 'admin/employee_list.html' %}
+        </div>
+    </div>
+
+    <!-- Leave Requests Section -->
+    <div id="leave-list" class="container table-container">
+        {% include 'admin/leave_request.html' %}
+    </div>
+
+    <!-- Complaints Section -->
+    <div id="complaints-list" class="container table-container" style="display: none;">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fa-solid fa-exclamation-circle"></i> Complaint Requests</h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Description</th>
+                                <th>Attachment</th>
+                                <th>Status</th>                     
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for complaint in complaints %}
+                            <tr>
+                                <td>{% if complaint.anonymous %}Anonymous{% else %}{{ complaint.employee.username }}{% endif %}</td>
+                                <td>{{ complaint.get_category_display }}</td>
+                                <td>
+                                    <span class="badge bg-{% if complaint.priority == 'Low' %}success{% elif complaint.priority == 'Medium' %}info{% elif complaint.priority == 'High' %}warning{% else %}danger{% endif %}">
+                                        {{ complaint.get_priority_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {{ complaint.description|default:"No description provided."|truncatechars:50 }}
+                                </td>
+                                <td>
+                                    {% if complaint.file %}
+                                        <a href="{{ complaint.file.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                            <i class="fa-solid fa-file-download"></i> Download
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">No attachment</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-{% if complaint.status == 'Pending' %}warning{% elif complaint.status == 'In Progress' %}info{% else %}success{% endif %}">
+                                        {{ complaint.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>{{ complaint.created_at|date:"d M Y, H:i" }}</td>
+                                <td>
+                                    <form method="post" action="{% url 'update_complaint_status' complaint.id %}">
+                                        {% csrf_token %}
+                                        <select class="form-select mb-2 select-status" name="status" required>
+                                            <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                            <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                            <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                                            <i class="fa-solid fa-check"></i> Update
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if not complaints %}
+                    <p class="text-muted text-center">No complaints submitted yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!--Complaint Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Success</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    {% for message in messages %}
+                    {{ message }}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Section -->
+    <div id="calendar-content" class="container table-container">
+        <div class="row">
+            <div class="col-12">
+                {% include 'admin/calendar.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="admin-attendance-list">
+    <h3>Admin Login & Logout Records</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Admin</th>
+                    <th>Session</th>
+                    <th>Login Time</th>
+                    <th>Logout Time</th>
+                    <!-- <th>Duration</th>
+                    <th>Status</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in admin_attendance %}
+                <tr>
+                    <td>{{ record.admin.username }}</td>
+                    <td>{{ record.get_session_display }}</td>
+                    <td>{{ record.login_time|date:"Y-m-d h:i A" }}</td>
+                    <td>{{ record.logout_time|date:"Y-m-d h:i A"|default:"-" }}</td>
+                    <!-- <td>{{ record.duration }}</td> -->
+                    <!-- <td>
+                        {% if record.status == "Late" %}
+                            <span class="badge bg-danger">Late</span>
+                        {% else %}
+                            <span class="badge bg-success">On Time</span>
+                        {% endif %}
+                    </td> -->
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <h4 class="mt-4">Daily Totals</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Total Working Hours</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for total in daily_totals %}
+                <tr>
+                    <td>{{ total.date|date:"Y-m-d" }}</td>
+                    <td>{{ total.total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="employeeTypeModal" tabindex="-1" aria-labelledby="employeeTypeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Select Employee Type</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="m-2">
+                    <a href="" class="text-decoration-none addIntern" data-bs-toggle="modal" data-bs-target="#addInternModal">Internship</a>
+                </div>
+                <div class="m-2">
+                    <a href="" class="text-decoration-none addTrainee" data-bs-toggle="modal" data-bs-target="#addTraineeModal">Trainee</a>
+                </div>
+                <div class="m-2">
+                    <a href="" class="text-decoration-none addEmployee" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">Employee</a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Intern Modal -->
+<div class="modal fade" id="addInternModal" tabindex="-1" aria-labelledby="addInternModalLabel" aria-hidden="true">
+    {% include 'admin/add_internship_form.html' %}
+</div>
+
+ <!-- Add Trainee Modal -->
+<div class="modal fade" id="addTraineeModal" tabindex="-1" aria-labelledby="addTraineeLabel" aria-hidden="true">
+    {% include 'admin/add_trainee_form.html' %}
+</div>
+
+<!-- Add Employee Modal -->
+<div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+    {% include 'admin/add_employee_form.html' %}
+</div>
+
+{% if form.errors %}
+<div class="alert alert-danger">
+    <strong>Please correct the following errors:</strong>
+    <ul class="mb-0">
+        {% for field in form %}
+            {% for error in field.errors %}
+                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteModalLabel">Confirm Deactivation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to deactivate this employee?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                <a id="confirmDeleteBtn" href="#" class="btn btn-danger">Yes, Deactivate</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Activate Confirmation Modal -->
+<div class="modal fade" id="activateModal" tabindex="-1" aria-labelledby="activateModalLabel" aria-hidden="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="activateModalLabel">Confirm Activation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to activate this employee?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                <a id="confirmActivateBtn" href="#" class="btn btn-success">Yes, Activate</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Adding Government Holiday -->
+<div class="modal fade" id="holidayModalshow" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="addHolidayForm">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Add Government Holiday</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="holidayTitle" class="form-label">Holiday Title <span class="text-danger"> *</span></label>
+                        <input type="text" class="form-control" id="holidayTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Reason  <span class="text-danger"> *</span></label>
+                        <textarea class="form-control" id="reason" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="holidayDate" class="form-label">Holiday Date <span class="text-danger"> *</span></label>
+                        <input type="date" class="form-control" id="holidayDateModal" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">Add Holiday</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div class="position-fixed bottom-0 end-0 p-3"  style="z-index: 1060;">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto" id="toast-title">Notification</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toast-message"></div>
+    </div>
+</div>
+
+<div id="create-group">
+    {% include 'create_group.html' %}
+</div>
+
+<div id="create-project-for-testing">
+    {% include 'create_project_for_testing.html' %}
+</div>
+
+<!-- JS -->
+<script>
+    
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Set initial active tab
+        document.getElementById('employees-link').classList.add('active');
+        document.getElementById('employee-table').style.display = 'block';
+        
+        // Hide other sections by default
+        document.getElementById('leave-list').style.display = 'none';
+        document.getElementById('complaints-list').style.display = 'none';
+        document.getElementById('calendar-content').style.display = 'none';
+        document.getElementById('admin-attendance-list').style.display = 'none';
+        document.getElementById('create-group').style.display = 'none'
+        document.getElementById('create-project-for-testing').style.display = 'none'
+    
+        // Tab click handlers
+        document.getElementById('employees-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('employee-table');
+            setActiveTab(event.target);
+        });
+    
+        document.getElementById('leave-requests-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('leave-list');
+            setActiveTab(event.target);
+        });
+    
+        document.getElementById('complaints-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('complaints-list');
+            setActiveTab(event.target);
+        });
+    
+        document.getElementById('calendar-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('calendar-content');
+            setActiveTab(event.target);
+        });
+    
+        document.getElementById('admin-attendance-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('admin-attendance-list');
+            setActiveTab(event.target);
+        });
+
+        document.getElementById('create-group-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('create-group');
+            setActiveTab(event.target)
+        });
+
+        document.getElementById('create-project-link').addEventListener('click', (event) => {
+            event.preventDefault();
+            showSection('create-project-for-testing');
+            setActiveTab(event.target)
+        });
+    
+        // Function to show only the selected section
+        function showSection(sectionId) {
+            const sections = [
+                'employee-table',
+                'leave-list',
+                'complaints-list',
+                'calendar-content',
+                'admin-attendance-list',
+                'create-group',
+                'create-project-for-testing',
+            ];
+            
+            sections.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.style.display = id === sectionId ? 'block' : 'none';
+                }
+            });
+        }
+    
+        // Function to set active tab
+        function setActiveTab(target) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            target.classList.add('active');
+        }
+    });
+
+    // Toast notification function
+    function showToast(title, message, type = 'success') {
+        const toastEl = document.getElementById('liveToast');
+        const toastTitle = document.getElementById('toast-title');
+        const toastMessage = document.getElementById('toast-message');
+        
+        // Set title and message
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        
+        // Set color based on type
+        toastEl.classList.remove('text-bg-success', 'text-bg-danger', 'text-bg-warning');
+        toastEl.classList.add(`text-bg-${type}`);
+        
+        // Show the toast
+        const toast = new bootstrap.Toast(toastEl);
+        toast.show();
+    }
+
+    // Function to refresh employee table
+    function loadEmployeeTable() {
+        fetch(window.location.href, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(response => response.text())
+        .then(html => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            const newTable = doc.getElementById('employee-table');
+            if (newTable) {
+                document.getElementById('employee-table').outerHTML = newTable.outerHTML;
+                // Reinitialize any event listeners for the new table
+                initEmployeeTableEvents();
+            }
+        });
+    }
+
+    // Initialize event listeners for employee table
+    function initEmployeeTableEvents() {
+        // Add your event listeners here for the table
+        // Example: edit buttons, delete buttons, etc.
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        initEmployeeTableEvents();
+    });
+
+// Rest of your existing validation functions remain the same...
+// (password strength, employee ID check, PAN validation, etc.)
+    // Function to display form errors
+    function displayFormErrors(errors) {
+        // Clear previous errors
+        document.querySelectorAll('.is-invalid').forEach(el => {
+            el.classList.remove('is-invalid');
+        });
+        document.querySelectorAll('.invalid-feedback').forEach(el => {
+            el.remove();
+        });
+    
+        // Display new errors
+        for (const [field, messages] of Object.entries(errors)) {
+            const input = document.querySelector(`[name="${field}"]`);
+            const feedback = document.createElement('div');
+            feedback.className = 'invalid-feedback';
+            feedback.innerHTML = messages.join('<br>');
+            
+            if (input) {
+                input.classList.add('is-invalid');
+                input.parentNode.appendChild(feedback);
+            }
+        }
+    }
+
+    // Deactivation Modal
+    const deleteModal = document.getElementById('deleteModal');
+    deleteModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const deleteUrl = button.getAttribute('data-delete-url');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        confirmDeleteBtn.setAttribute('href', deleteUrl);
+    });
+
+
+    // Activation Modal
+    const activateModal = document.getElementById('activateModal');
+    activateModal.addEventListener('show.bs.modal', function (event) {
+    const button = event.relatedTarget;
+    const activateUrl = button.getAttribute('data-activate-url');
+    const confirmActivateBtn = document.getElementById('confirmActivateBtn');
+    confirmActivateBtn.setAttribute('href', activateUrl);
+});
+
+    
+    document.addEventListener("DOMContentLoaded", () => {
+        const leaveYearDropdown = document.getElementById('leave-filter-year');
+        const currentYear = new Date().getFullYear();
+    
+        //  Populate year dropdown (last 10 years)
+        for (let year = currentYear; year >= currentYear - 10; year--) {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            leaveYearDropdown.appendChild(option);
+        }
+    
+        //  Function to filter leave history based on month and year
+        function filterLeaveHistory() {
+            const selectedMonth = document.getElementById('leave-filter-month').value;
+            const selectedYear = document.getElementById('leave-filter-year').value;
+    
+            const rows = document.querySelectorAll('.table tbody tr');
+            rows.forEach(row => {
+                const startDateCell = row.children[2]; // Start Date
+                const endDateCell = row.children[3]; // End Date
+    
+                if (startDateCell && endDateCell) {
+                    // Extract date values
+                    const startDate = new Date(startDateCell.textContent.trim());
+                    const endDate = new Date(endDateCell.textContent.trim());
+    
+                    const startMonth = String(startDate.getMonth() + 1).padStart(2, '0'); // Convert to "MM"
+                    const startYear = String(startDate.getFullYear());
+    
+                    const endMonth = String(endDate.getMonth() + 1).padStart(2, '0'); // Convert to "MM"
+                    const endYear = String(endDate.getFullYear());
+    
+                    // Apply filter based on selected values
+                    if (
+                        (selectedMonth && startMonth !== selectedMonth && endMonth !== selectedMonth) ||
+                        (selectedYear && startYear !== selectedYear && endYear !== selectedYear)
+                    ) {
+                        row.style.display = 'none';
+                    } else {
+                        row.style.display = '';
+                    }
+                }
+            });
+        }
+    
+        //  Attach event listeners to the dropdowns
+        document.getElementById('leave-filter-month').addEventListener('change', filterLeaveHistory);
+        document.getElementById('leave-filter-year').addEventListener('change', filterLeaveHistory);
+    });
+
+    $(document).ready(function() {
+        // Hide badge and "no complaints" initially
+        $('#complaint-badge').hide();
+        $('#no-complaints').hide();
+
+        fetchComplaints();
+    });
+    
+    function fetchComplaints() {
+        $.ajax({
+            url: '{% url "get_complaints" %}?t=' + new Date().getTime(), // Cache buster added!
+            type: 'GET',
+            success: function(response) {
+                const tableBody = $('#complaint-table-body');
+                tableBody.empty(); // Clear existing complaints
+                if (response.complaints.length > 0) {
+                    $('#no-complaints').hide();
+                    response.complaints.forEach(function(complaint) {
+                        tableBody.append(`
+                            <tr>
+                                <td>${complaint.employee}</td>
+                                <td>${complaint.category}</td>
+                                <td>
+                                    <span class="badge bg-${complaint.priority_color}">
+                                        ${complaint.priority}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-${complaint.status_color}">
+                                        ${complaint.status}
+                                    </span>
+                                </td>
+                                <td>${complaint.description}</td>
+                                <td>
+                                    ${complaint.file 
+                                        ? `<a href="${complaint.file}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                            <i class="fa-solid fa-file-download"></i> Download
+                                        </a>`
+                                        : '<span class="text-muted">No attachment</span>'}
+                                </td>
+                                <td>${complaint.created_at}</td>
+                                <td>
+                                    <form method="post" action="/update-complaint-status/${complaint.id}/">
+                                        {% csrf_token %}
+                                        <select class="form-select" name="status" required>
+                                            <option value="Pending" ${complaint.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                            <option value="In Progress" ${complaint.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                            <option value="Resolved" ${complaint.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary btn-sm mt-2">
+                                            <i class="fa-solid fa-check"></i> Update
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        `);
+                    });
+                } else {
+                    $('#no-complaints').show();
+                }
+    
+                updateComplaintBadge(response.count);
+            }
+        });
+    }
+    
+    function updateComplaintBadge(count) {
+        if (count > 0) {
+            $('#complaint-badge').text(count).show();
+        } else {
+            $('#complaint-badge').hide();
+        }
+    }
+    
+    // Fetch complaints every 5 seconds
+    setInterval(fetchComplaints, 5000);
+    
+    // Initial call
+    fetchComplaints();
+
+    document.addEventListener('DOMContentLoaded', function () {    
+        
+        document.getElementById('calendar-link').addEventListener('click', function (event) {
+            event.preventDefault();
+            document.getElementById('calendar-content').style.display = 'block';
+            document.getElementById('employee-table').style.display = 'none';
+            document.getElementById('leave-list').style.display = 'none';
+            document.getElementById('complaints-list').style.display = 'none';
+    
+            // setTimeout(function () {
+            //     calendar.updateSize(); // Resize the calendar after switching tabs
+            // }, 100);
+    
+            // Set active tab
+            setActiveTab(event.target);
+        });
+    
+        function setActiveTab(target) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            target.classList.add('active');
+        }
+    
+        // ✅ Function to get CSRF token from cookie
+        function getCSRFToken() {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                document.cookie.split(';').forEach(function (cookie) {
+                    let trimmedCookie = cookie.trim();
+                    if (trimmedCookie.startsWith('csrftoken=')) {
+                        cookieValue = trimmedCookie.substring('csrftoken='.length);
+                    }
+                });
+            }
+            return cookieValue;
+        }
+    });
+
+
+</script>
+<script src="{% static 'script/dashboard.js' %}"></script>
+{% block script %}{% endblock script %}
+
+
+</body>
+</html>

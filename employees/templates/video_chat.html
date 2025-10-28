@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+    
+    <style>
+        #root {
+            width: 100vw;
+            height: 100vh;
+            }
+    </style>
+    <div id="root" class="position-absolute top-50 start-50 translate-middle">
+    </div>
+    <div class="main-room position-absolute top-50 start-50 translate-middle w-100 h-100 d-flex align-items-center justify-content-center">
+        <div class="room text-center bg-light rounded-3 p-4">
+            <button class="btn btn-close close2 float-end"></button>
+            <div class="roomID fs-3 p-5"></div>
+        </div>
+    </div>
+
+<script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
+<script>
+window.onload = function () {
+    function getUrlParams(url) {
+        let urlStr = url.split('?')[1];
+        const urlSearchParams = new URLSearchParams(urlStr);
+        const result = Object.fromEntries(urlSearchParams.entries());
+        return result;
+    }
+
+
+        // Generate a Token by calling a method.
+        // @param 1: appID
+        // @param 2: serverSecret
+        // @param 3: Room ID
+        // @param 4: User ID
+        // @param 5: Username
+    const roomID = getUrlParams(window.location.href)['roomID'] || (Math.floor(Math.random() * 10000) + "");
+
+    document.querySelector('.roomID').innerText = 'RoomID: ' + roomID
+
+    const userID = Math.floor(Math.random() * 10000) + "";
+    '{% if request.user.is_superuser or request.user.username == "admin" %}'
+    let userName = 'Admin';
+    '{% else %}'
+    userName = '{{ name }}';
+    '{% endif %}'
+    const appID = 1998448680;
+    const serverSecret = "4b54bb830d8e70151df7fe2aabb97be7";
+    const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(appID, serverSecret, roomID, userID, userName);
+
+    
+        const zp = ZegoUIKitPrebuilt.create(kitToken);
+        zp.joinRoom({
+            container: document.querySelector("#root"),
+            sharedLinks: [{
+                name: 'Personal link',
+                url: window.location.protocol + '//' + window.location.host  + window.location.pathname + '?roomID=' + roomID,
+            }],
+            scenario: {
+                mode: ZegoUIKitPrebuilt.VideoConference,
+            },
+                
+           	turnOnMicrophoneWhenJoining: false,
+           	turnOnCameraWhenJoining: false,
+           	showMyCameraToggleButton: true,
+           	showMyMicrophoneToggleButton: true,
+           	showAudioVideoSettingsButton: true,
+           	showScreenSharingButton: true,
+           	showTextChat: true,
+           	showUserList: true,
+           	maxUsers: 50,
+           	layout: "Grid",
+           	showLayoutButton: true,
+         
+            });
+
+    const btnClose2 = document.querySelector('.close2');
+    if (btnClose2) {
+        btnClose2.addEventListener('click', () => {
+            document.querySelector('.main-room').classList.add('d-none');
+        });
+    }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

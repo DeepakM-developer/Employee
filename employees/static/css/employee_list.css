@@ -1,0 +1,20 @@
+#filter-box {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+
+#filter-box.active {
+    opacity: 1;
+    max-height: 500px;
+}
+
+.attendance-table-admin {
+    max-height: 60vh;
+}
+
+.attendance-table-admin table, tr, td, th {
+    font-size: 1rem !important;
+}
+

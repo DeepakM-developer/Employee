@@ -1,0 +1,108 @@
+<!-- Calender CDN -->
+{% block css %}
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.11.5/main.min.css"/>
+{% endblock css %}
+
+<!-- Calendar Body -->
+<button class="btn bg-primary text-light d-flex ms-auto mb-3" data-bs-toggle="modal" data-bs-target="#holidayUploadModal">Upload Holiday List</button>
+
+<div class="modal fade" id="holidayUploadModal" tabindex="-1" aria-hidden="true">
+    {% include 'admin/upload_holiday_list.html' with form=form %}
+</div>
+
+<div id="calendar" class="calendar-container text-center"></div>
+
+{% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.11.5/main.min.js"></script>
+<script>
+    var calendarEl = document.getElementById('calendar');
+    let current_year = new Date().getFullYear();
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'timeGridDay',
+        headerToolbar: {
+            left: 'prev next today',
+            center: 'title',
+            right: 'dayGridMonth timeGridWeek timeGridDay'
+        },
+        nowIndicator: true,
+        buttonText: {
+            today: "Today",
+            month: "Month",
+            week: "Week",
+            day: "Day",
+        },
+events: async function (fetchInfo, successCallback, failureCallback) {
+    // Load Leave Records
+    let leaveEvents = [
+        {% for leave in leave_records %}
+        {
+            title: '{{ leave.employee.username }} - {{ leave.leave_type }}',
+            // FORCE single day for Short-Permission - ignore end_date
+            {% if leave.leave_type == "Short-Permission" %}
+            start: '{{ leave.start_date|date:"Y-m-d" }}',
+            end: '{{ leave.start_date|date:"Y-m-d" }}', // Same as start = single day
+            {% else %}
+            start: '{{ leave.start_date|date:"Y-m-d" }}',
+            {% if leave.end_date and leave.start_date != leave.end_date %}
+            end: '{{ leave.end_date|date:"Y-m-d" }}',
+            {% endif %}
+            {% endif %}
+            color: '{% if leave.leave_type == "Short-Permission" %}#89cff0{% else %}#ff9f89{% endif %}',
+            textColor: '#000',
+            description: 'Reason: {{ leave.reason|escapejs }}',
+            permissionTime: '{% if leave.permission_start_time and leave.permission_end_time %}{{ leave.permission_start_time|time:"H:i" }} to {{ leave.permission_end_time|time:"H:i" }}{% endif %}',
+            allDay: true,
+        },
+        {% endfor %}
+    ];
+
+    // Rest of your code remains same...
+    try {
+        const response = await fetch('/dashboard/get_uploaded_holidays/?year=' + current_year);
+        const data = await response.json();
+        let allEvents = leaveEvents.concat(data);
+        successCallback(allEvents);
+    } catch (error) {
+        failureCallback(error);
+    }
+},
+        dayMaxEvents: 2,
+        eventClick: function (info) {
+            var eventTitle = info.event.title;
+            var eventDescription = info.event.extendedProps.description;
+            var permissionTime = info.event.extendedProps.permissionTime;
+
+            var message = eventTitle + '\n';
+            if (eventDescription) {
+                message += eventDescription + '\n';
+            }
+            if (permissionTime) {
+                message += 'Permission Time: ' + permissionTime;
+            }
+
+            alert(message);
+        },
+        height: 'auto',
+        contentHeight: 'auto',
+        expandRows: true
+    });
+
+    calendar.render();
+
+        calendar.on('dateClick', function (info) {
+        document.getElementById('holidayDateModal').value = info.dateStr;
+        var holidayModal = new bootstrap.Modal(document.getElementById('holidayModalshow'));
+        holidayModal.show();
+    });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    {% if show_modal %}
+      var uploadModal = new bootstrap.Modal(document.getElementById('holidayUploadModal'));
+      uploadModal.show();
+    {% endif %}
+  });
+</script>
+
+{% endblock script %}

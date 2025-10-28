@@ -1,0 +1,51 @@
+    <h3>Admin Login & Logout Records</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Admin</th>
+                    <th>Session</th>
+                    <th>Login Time</th>
+                    <th>Logout Time</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in admin_attendance %}
+                <tr>
+                    <td>{{ record.admin.username }}</td>
+                    <td>{{ record.get_session_display }}</td>
+                    <td>{{ record.login_time|date:"Y-m-d h:i A" }}</td>
+                    <td>{{ record.logout_time|date:"Y-m-d h:i A"|default:"-" }}</td>
+                    <td>{{ record.duration }}</td>
+                    <td>
+                        {% if record.status == "Late" %}
+                            <span class="badge bg-danger">Late</span>
+                        {% else %}
+                            <span class="badge bg-success">On Time</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <h4 class="mt-4">Daily Totals</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Total Working Hours</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for total in daily_totals %}
+                <tr>
+                    <td>{{ total.date|date:"Y-m-d" }}</td>
+                    <td>{{ total.total }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>

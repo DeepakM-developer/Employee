@@ -1,0 +1,53 @@
+<div class="container">
+    <h2 class="my-4">Deleted Employee Details</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ employee.username }}</h5>
+            <p><strong>ID:</strong> {{ employee.employee_id }}</p>
+            <p><strong>Email:</strong> {{ employee.email }}</p>
+            <p><strong>Role:</strong> {{ employee.designation }}</p>
+            <p><strong>Date of Birth:</strong> {{ employee.date_of_birth }}</p>
+            <p><strong>Date of Joining:</strong> {{ employee.date_of_joining }}</p>
+            <p><strong>Completed Projects:</strong> {{ employee.completed_projects }}</p>
+            <p><strong>Phone:</strong> {{ employee.phone }}</p>
+            <p><strong>Address:</strong> {{ employee.address }}</p>
+
+            <!-- Display Attendance, Leave, and Complaints -->
+     <!-- Display Attendance -->
+<!-- Attendance History -->
+<h4 class="mt-4">Attendance History</h4>
+<ul>
+    {% for record in attendance_history %}
+        <li>{{ record.date }} - {{ record.status }}</li>
+    {% empty %}
+        <li>No attendance records found.</li>
+    {% endfor %}
+</ul>
+
+<!-- Leave Records -->
+<h4 class="mt-4">Leave Records</h4>
+<ul>
+    {% for leave in leave_records %}
+        <li>{{ leave.start_date }} - {{ leave.end_date }} ({{ leave.status }})</li>
+    {% empty %}
+        <li>No leave records found.</li>
+    {% endfor %}
+</ul>
+
+<!-- Complaints -->
+<h4 class="mt-4">Complaints</h4>
+<ul>
+    {% for complaint in complaints %}
+        <li>{{ complaint.message }} ({{ complaint.status }})</li>
+    {% empty %}
+        <li>No complaints found.</li>
+    {% endfor %}
+</ul>
+
+
+        </div>
+    </div>
+
+    <a href="{% url 'deleted_employees' %}" class="btn btn-secondary mt-3">Back to Deleted Employees</a>
+</div>

@@ -1,0 +1,37 @@
+{% load static %}
+<div class="row">
+    <div class="col-12 col-lg-4 my-2" data-aos="zoom-in" data-aos-delay="100">
+        <div id="first" class="first p-3 rounded-3 position-relative">
+            <h5 id="date" class="fw-bold"></h5>
+            <p id="day" class="text-secondary"></p>
+            <p id="time" class="mt-4"></p>
+            <div class="right position-absolute top-0 end-0 mt-2">
+                <img src="{% static 'images/time icon.png' %}" alt="Calendar with Clock" width="130" class="mt-4 pt-3 dashboard-image ms-5">
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-4 my-2" data-aos="zoom-in" data-aos-delay="200">
+        <div id="second" class="second p-3 rounded-3 position-relative"></div>
+    </div>
+    <div class="col-12 col-lg-4 my-2" data-aos="zoom-in">
+        <div id="third" class="third p-3 rounded-3 position-relative"></div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 col-lg-4 my-2" data-aos="zoom-in" data-aos-delay="300">
+        <div id="employee-profile-card" class="card"></div>
+    </div>
+    <div class="col-12 col-lg-8 my-2" data-aos="zoom-in" data-aos-delay="400">
+        <div class="card">
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="attendance-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js with additional features -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-gradient"></script>

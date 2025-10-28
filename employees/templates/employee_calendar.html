@@ -1,0 +1,210 @@
+<!-- Calender CDN -->
+{% block css %}
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.11.5/main.min.css"/>
+{% endblock css %}
+
+<style>
+.custom-table thead th {
+    background-color: #ff6a00 !important;
+    color: white;
+}
+
+#calendar {
+    background-color: white !important;
+    padding: 2%;
+    overflow: auto;
+}
+
+#back-to-calendar {
+    background-color: #37b6ff !important;
+    color: #fff;
+}
+
+#back-to-calendar:hover,
+#back-to-calendar:focus,
+#back-to-calendar:active {
+    background-color: transparent !important;
+    border: 1px solid #37b6ff;
+    color: #ff6a00;
+}
+
+.fc-toolbar-title,
+.fc-col-header-cell-cushion,
+.fc-daygrid-day-number,
+.fc-timegrid-slot-label-cushion,
+.fc-event-title,
+.fc-event-time {
+    color: #000000 !important;
+}
+
+.fc-event {
+    color: #000000 !important;
+}
+
+.fc-event .fc-event-main {
+    color: #000000 !important;
+}
+
+.fc-daygrid-day,
+.fc-timegrid-slot {
+    background-color: white !important;
+}
+
+.fc-day-today {
+    background-color: #f0f8ff !important;
+}
+
+body.dark-mode .custom-table thead th {
+    background-color: #008a00 !important;
+}
+
+body.dark-mode #back-to-calendar {
+    background-color: #37b6ff !important;
+}
+
+body.dark-mode #back-to-calendar:hover,
+body.dark-mode #back-to-calendar:focus,
+body.dark-mode #back-to-calendar:active {
+    background-color: transparent !important;
+    border: 1px solid #37b6ff;
+    color: #fff;
+}
+
+</style>
+
+<!-- Calendar Body -->
+<div id="calendar" class="calendar-container text-center"></div>
+
+<div id="table-content" class="d-none"></div>
+
+{% block script %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.11.5/main.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    var calendarEl = document.getElementById('calendar');
+    let table = document.getElementById('table-content')
+    let current_year = new Date().getFullYear();
+    const employeeUUID = '{{request.user.uuid}}'
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'timeGridDay',
+        headerToolbar: {
+            left: 'prev next today',
+            center: 'title',
+            right: 'dayGridMonth timeGridWeek timeGridDay'
+        },
+        nowIndicator: true,
+        buttonText: {
+            today: "Today",
+            month: "Month",
+            week: "Week",
+            day: "Day",
+        },
+events: async function (fetchInfo, successCallback, failureCallback) {
+    // Load Leave Records
+    let leaveEvents = [
+        {% for leave in leave_records %}
+        {
+            title: '{{ leave.employee.username }} - {{ leave.leave_type }}',
+            // FORCE single day for Short-Permission - ignore end_date
+            {% if leave.leave_type == "Short-Permission" %}
+            start: '{{ leave.start_date|date:"Y-m-d" }}',
+            end: '{{ leave.start_date|date:"Y-m-d" }}', // Same as start = single day
+            {% else %}
+            start: '{{ leave.start_date|date:"Y-m-d" }}',
+            {% if leave.end_date and leave.start_date != leave.end_date %}
+            end: '{{ leave.end_date|date:"Y-m-d" }}',
+            {% endif %}
+            {% endif %}
+            color: '{% if leave.leave_type == "Short-Permission" %}#89cff0{% else %}#ff9f89{% endif %}',
+            textColor: '#000',
+            description: 'Reason: {{ leave.reason }}',
+            permissionTime: '{% if leave.permission_start_time and leave.permission_end_time %}{{ leave.permission_start_time|time:"H:i" }} to {{ leave.permission_end_time|time:"H:i" }}{% endif %}',
+            allDay: true,
+        },
+        {% endfor %}
+    ];
+
+    try {
+        const response = await fetch('/dashboard/get_uploaded_holidays/?year=' + current_year);
+        const data = await response.json();
+        let allEvents = leaveEvents.concat(data);
+        successCallback(allEvents);
+    } catch (error) {
+        failureCallback(error);
+    }
+},
+        dayMaxEvents: 2,
+        eventClick: function (info) {
+            var eventTitle = info.event.title;
+            var eventDescription = info.event.extendedProps.description;
+            var permissionTime = info.event.extendedProps.permissionTime;
+
+            var message = eventTitle + '\n';
+            if (eventDescription) {
+                message += eventDescription + '\n';
+            }
+            if (permissionTime) {
+                message += 'Permission Time: ' + permissionTime;
+            }
+
+            alert(message);
+        },
+        height: 'auto',
+        contentHeight: 'auto',
+        expandRows: true,
+        dateClick: async function(info) {
+            table.classList.remove('d-none');
+            calendarEl.classList.add('d-none');
+            const response = await fetch(`/dashboard/${employeeUUID}/${info.dateStr}/`, {
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+            });
+            if (!response.ok) {
+                alert("No data available for this date.");
+                return;
+        }
+            const data = await response.json();
+
+            table.innerHTML = `
+                <div class="bg-light p-3 rounded">
+                    <button class='btn btn-primary' id='back-to-calendar'><i class="bi bi-caret-left-fill me-2"></i>Back</button>
+                    <h3 class="text-center mb-4">Attendance Records - ${info.dateStr}</h3>
+                    <table class="table table-bordered table-striped text-center align-middle custom-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="align-middle p-1">Date</th>
+                                <th colspan="2" class='p-1'>Morning</th>
+                                <th colspan="2" class='p-1'>Afternoon</th>
+                                <th rowspan="2" class="align-middle p-1">Total Duration</th>
+                            </tr>
+                            <tr>
+                                <th class='p-1'>In</th>
+                                <th class='p-1'>Out</th>
+                                <th class='p-1'>In</th>
+                                <th class='p-1'>Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class='p-1'>${info.dateStr}</td>
+                                <td class='p-1'>${data.attendance_morning_in}</td>
+                                <td class='p-1'>${data.attendance_morning_out}</td>
+                                <td class='p-1'>${data.attendance_afternoon_in}</td>
+                                <td class='p-1'>${data.attendance_afternoon_out}</td>
+                                <td class='p-1'>${data.attendance_total_durations}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            if (document.getElementById('back-to-calendar')) {
+                document.getElementById('back-to-calendar').addEventListener('click', () => {
+                    calendarEl.classList.remove('d-none');
+                    table.classList.add('d-none');
+                })
+            }
+        },
+    });
+    calendar.render();
+});
+</script>
+{% endblock script %}

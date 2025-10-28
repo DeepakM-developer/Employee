@@ -1,0 +1,25 @@
+{% load static %}
+<div class="chat-sidebar" data-user-uuid="{{ request.user.uuid }}">
+    <div class="sidebar-header">
+        <h2>Chats</h2>
+        <div class="header-buttons">
+            <button class="btn btn-secondary chat-btn">Chat</button>
+            <button class="btn btn-primary meeting-btn">Meeting</button>
+        </div>
+    </div>
+    
+    <div class="p-2">
+        <input type="text" id="chat-employee-list" class="form-control p-2" placeholder="&#128269; Search Employee">
+    </div>
+    <div class="chat_employee_list"></div>
+    
+    <div class="meeting d-none">
+        {% include 'cloud_room.html' %}
+    </div>
+</div>
+
+<div class="chat-window">
+    <p class="text-center text-muted m-5">Select an employee to start chatting.</p>
+</div>
+
+<script src="{% static 'script/chat.js' %}"></script>
